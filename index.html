@@ -1,336 +1,311 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071c2c">
+<meta name="description" content="Calcula, compara y registra el consumo eléctrico de tus aparatos.">
+<link rel="manifest" href="manifest.webmanifest">
 <title>EnergySave</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #071c2c;
-  color: white;
-  min-height: 100vh;
-}
-
-header {
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #244052;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #43e6a2;
-}
-
-.logo span {
-  color: white;
-}
-
-nav a {
-  color: #c5d5df;
-  text-decoration: none;
-  margin-left: 18px;
-  font-size: 14px;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 45px 20px;
-}
-
-.hero {
-  margin-bottom: 35px;
-}
-
-.hero h1 {
-  font-size: clamp(30px, 5vw, 46px);
-  margin-bottom: 12px;
-}
-
-.hero h1 span {
-  color: #43e6a2;
-}
-
-.hero p {
-  color: #a9bdca;
-  line-height: 1.6;
-}
-
-.card {
-  background: #102b3e;
-  border: 1px solid #24485a;
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 25px;
-}
-
-.card h2 {
-  margin-bottom: 20px;
-  color: #43e6a2;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-label {
-  display: block;
-  margin-bottom: 8px;
-  color: #d7e5ed;
-  font-size: 14px;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #426174;
-  background: #071c2c;
-  color: white;
-  font-size: 16px;
-  margin-bottom: 18px;
-}
-
-button {
-  background: #43e6a2;
-  color: #071c2c;
-  border: none;
-  border-radius: 9px;
-  padding: 14px 22px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-button:hover {
-  background: #27c98a;
-}
-
-.results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.result {
-  background: #071c2c;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #24485a;
-}
-
-.result p {
-  color: #a9bdca;
-  font-size: 13px;
-  margin-bottom: 10px;
-}
-
-.result strong {
-  color: #43e6a2;
-  font-size: 25px;
-}
-
-#mensaje {
-  margin-top: 18px;
-  line-height: 1.6;
-  color: #43e6a2;
-}
-
-.tip {
-  padding: 15px;
-  background: #071c2c;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  color: #d5e5ed;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8ca5b5;
-  border-top: 1px solid #244052;
-  font-size: 13px;
-}
+:root{--bg:#071c2c;--panel:#102b3e;--panel2:#0b2233;--line:#24485a;--green:#43e6a2;--muted:#a9bdca;--white:#fff;--red:#ffb4a2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);min-height:100vh}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-size:25px;font-weight:bold;color:var(--green)}
+.logo span{color:white}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#c5d5df;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--green)}
+main{max-width:1100px;margin:auto;padding:38px 20px}
+.hero{margin-bottom:30px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin-bottom:12px;line-height:1.12}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);line-height:1.6;max-width:700px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:22px}
+.card h2{margin-bottom:18px;color:var(--green);font-size:22px}
+.card-intro{color:var(--muted);line-height:1.5;margin:-8px 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
+label{display:block;margin-bottom:8px;color:#d7e5ed;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #426174;background:var(--bg);color:white;font-size:15px;margin-bottom:16px}
+input[type=file]{padding:10px}
+button,.button{display:inline-block;background:var(--green);color:var(--bg);border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer;font-size:14px;text-decoration:none}
+button:hover,.button:hover{background:#27c98a}
+button.secondary{background:#24485a;color:white}
+button.danger{background:#633b43;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-top:22px}
+.result{background:var(--bg);padding:17px;border-radius:12px;border:1px solid var(--line);min-width:0}
+.result p{color:var(--muted);font-size:13px;margin-bottom:9px}
+.result strong{color:var(--green);font-size:clamp(19px,3vw,25px);overflow-wrap:anywhere}
+.message{margin-top:16px;line-height:1.6;color:var(--green);font-size:14px}
+.muted{color:var(--muted)}
+.tip,.notice{padding:14px;background:var(--bg);border-radius:10px;margin-bottom:11px;color:#d5e5ed;line-height:1.5}
+.notice{border:1px solid var(--line);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--green)}
+.empty{padding:18px;background:var(--bg);border-radius:10px;color:var(--muted);line-height:1.5}
+.photo-preview{display:none;max-width:220px;max-height:180px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:4px 0 15px}
+.appliance-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.appliance-list button{background:var(--panel2);border:1px solid var(--line);color:white;text-align:left}
+.appliance-list button:hover{border-color:var(--green);background:#14374a}
+footer{text-align:center;padding:24px;color:#8ca5b5;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){header{padding:18px 20px}nav{gap:11px}nav a{font-size:12px}main{padding:28px 14px}.card{padding:18px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">⚡ Energy<span>Save</span></div>
-  <nav>
+  <nav aria-label="Navegación principal">
     <a href="#calculadora">Calculadora</a>
+    <a href="#foto">Foto</a>
+    <a href="#comparador">Comparador</a>
+    <a href="#historial">Historial</a>
     <a href="#consejos">Consejos</a>
   </nav>
 </header>
 
 <main>
-
 <section class="hero">
-  <h1>Controla tu energía.<br>
-  <span>Ahorra inteligentemente.</span></h1>
-  <p>Conoce cuánto consumen tus aparatos eléctricos
-  y descubre cómo aprovechar mejor la electricidad.</p>
+  <h1>Controla tu energía.<br><span>Ahorra inteligentemente.</span></h1>
+  <p>Calcula cuánto consumen tus aparatos, guarda tus resultados y compara su gasto eléctrico para tomar mejores decisiones en casa.</p>
+  <div class="actions"><button id="installBtn" class="secondary" hidden>＋ Instalar EnergySave</button></div>
+  <p id="installHelp" class="message" aria-live="polite"></p>
 </section>
 
 <section class="card" id="calculadora">
   <h2>⚡ Calculadora de consumo eléctrico</h2>
-
+  <p class="card-intro">Ingresa la potencia indicada en la etiqueta del aparato y su tiempo de uso. El resultado es una estimación.</p>
   <div class="grid">
-    <div>
-      <label for="aparato">Nombre del aparato</label>
-      <input id="aparato" type="text"
-      placeholder="Ej. Refrigerador">
-    </div>
-
-    <div>
-      <label for="watts">Potencia del aparato (watts)</label>
-      <input id="watts" type="number"
-      min="1" placeholder="Ej. 500">
-    </div>
-
-    <div>
-      <label for="horas">Horas de uso al día</label>
-      <input id="horas" type="number"
-      min="0.1" max="24" step="0.1"
-      placeholder="Ej. 8">
-    </div>
-
-    <div>
-      <label for="dias">Días de uso al mes</label>
-      <input id="dias" type="number"
-      min="1" max="31" placeholder="Ej. 30">
-    </div>
-
-    <div>
-      <label for="tarifa">Precio por kWh (pesos)</label>
-      <input id="tarifa" type="number"
-      min="0.01" step="0.01"
-      placeholder="Introduce tu tarifa">
-    </div>
+    <div><label for="aparato">Nombre del aparato</label><input id="aparato" type="text" placeholder="Ej. Refrigerador"></div>
+    <div><label for="watts">Potencia del aparato (watts)</label><input id="watts" type="number" min="1" step="1" placeholder="Ej. 500"></div>
+    <div><label for="horas">Horas de uso al día</label><input id="horas" type="number" min="0.1" max="24" step="0.1" placeholder="Ej. 8"></div>
+    <div><label for="dias">Días de uso al mes</label><input id="dias" type="number" min="1" max="31" step="1" placeholder="Ej. 30"></div>
+    <div><label for="tarifa">Precio por kWh (pesos)</label><input id="tarifa" type="number" min="0.01" step="0.01" placeholder="Introduce tu tarifa"></div>
   </div>
-
-  <button onclick="calcular()">Calcular consumo</button>
-
+  <div class="actions"><button id="calculateBtn">Calcular consumo</button><button id="saveBtn" class="secondary" disabled>Guardar en historial</button></div>
   <div class="results">
-    <div class="result">
-      <p>Consumo diario</p>
-      <strong id="diario">0 kWh</strong>
-    </div>
-
-    <div class="result">
-      <p>Consumo mensual</p>
-      <strong id="mensual">0 kWh</strong>
-    </div>
-
-    <div class="result">
-      <p>Gasto mensual estimado</p>
-      <strong id="costo">$0</strong>
-    </div>
+    <div class="result"><p>Consumo diario</p><strong id="diario">0 kWh</strong></div>
+    <div class="result"><p>Consumo mensual</p><strong id="mensual">0 kWh</strong></div>
+    <div class="result"><p>Gasto mensual estimado</p><strong id="costo">$0.00</strong></div>
   </div>
+  <p id="mensaje" class="message" aria-live="polite">Introduce los datos de un aparato para comenzar.</p>
+</section>
 
-  <p id="mensaje" aria-live="polite">
-    Introduce los datos de un aparato para comenzar.
-  </p>
+<section class="card" id="foto">
+  <h2>📸 Consulta un aparato con una fotografía</h2>
+  <p class="card-intro">Sube una foto de la etiqueta o del electrodoméstico. La imagen se muestra aquí y puedes seleccionar el tipo de aparato para recibir una potencia orientativa.</p>
+  <label for="photoInput">Seleccionar fotografía</label>
+  <input id="photoInput" type="file" accept="image/*" capture="environment">
+  <img id="photoPreview" class="photo-preview" alt="Vista previa de la fotografía seleccionada">
+  <label for="tipoAparato">Tipo de aparato</label>
+  <select id="tipoAparato">
+    <option value="">Selecciona una categoría</option>
+    <option value="Refrigerador|150">Refrigerador (referencia: 150 W)</option>
+    <option value="Televisor LED|100">Televisor LED (referencia: 100 W)</option>
+    <option value="Ventilador|60">Ventilador (referencia: 60 W)</option>
+    <option value="Laptop|65">Laptop (referencia: 65 W)</option>
+    <option value="Computadora de escritorio|250">Computadora de escritorio (referencia: 250 W)</option>
+    <option value="Aire acondicionado|1200">Aire acondicionado (referencia: 1,200 W)</option>
+    <option value="Microondas|1200">Microondas (referencia: 1,200 W)</option>
+    <option value="Lavadora|500">Lavadora (referencia: 500 W)</option>
+    <option value="Foco LED|10">Foco LED (referencia: 10 W)</option>
+  </select>
+  <div class="actions"><button id="useSuggestionBtn" class="secondary">Usar potencia orientativa en calculadora</button></div>
+  <p id="photoMessage" class="message" aria-live="polite">Importante: esta versión no identifica objetos automáticamente con inteligencia artificial. Las potencias son referencias generales; verifica siempre la etiqueta de tu aparato.</p>
+</section>
+
+<section class="card" id="comparador">
+  <h2>⚖️ Comparador de aparatos</h2>
+  <p class="card-intro">Compara los resultados que hayas guardado para identificar cuál tiene mayor consumo y costo estimado.</p>
+  <div id="comparisonContent" class="empty">Guarda al menos dos cálculos en el historial para compararlos.</div>
+</section>
+
+<section class="card" id="historial">
+  <h2>📊 Historial de consumo</h2>
+  <p class="card-intro">Los cálculos guardados se conservan en este navegador mediante almacenamiento local de tu dispositivo.</p>
+  <div id="historyContent" class="empty">Todavía no hay cálculos guardados.</div>
+  <div class="actions"><button id="clearHistoryBtn" class="danger">Borrar historial</button></div>
 </section>
 
 <section class="card" id="consejos">
   <h2>💡 Consejos para ahorrar energía</h2>
-
-  <div class="tip">
-    💡 <strong>Utiliza focos LED:</strong>
-    consumen menos electricidad que los focos tradicionales.
-  </div>
-
-  <div class="tip">
-    🔌 <strong>Desconecta aparatos:</strong>
-    evita dejar conectados equipos que no estás utilizando.
-  </div>
-
-  <div class="tip">
-    ❄️ <strong>Cuida tu refrigerador:</strong>
-    evita abrirlo constantemente y revisa que cierre bien.
-  </div>
-
-  <div class="tip">
-    🌞 <strong>Aprovecha la luz natural:</strong>
-    abre las cortinas durante el día para reducir el uso de iluminación.
-  </div>
-
-  <div class="tip">
-    📺 <strong>Apaga los equipos:</strong>
-    evita dejar televisores y computadoras encendidos sin necesidad.
-  </div>
+  <div class="tip">💡 <strong>Utiliza focos LED:</strong> consumen menos electricidad que los focos tradicionales.</div>
+  <div class="tip">🔌 <strong>Desconecta aparatos:</strong> evita dejar conectados equipos que no estás utilizando, cuando sea seguro hacerlo.</div>
+  <div class="tip">❄️ <strong>Cuida tu refrigerador:</strong> evita abrirlo constantemente y revisa que cierre bien.</div>
+  <div class="tip">🌞 <strong>Aprovecha la luz natural:</strong> abre las cortinas durante el día para reducir el uso de iluminación.</div>
+  <div class="tip">📺 <strong>Apaga los equipos:</strong> evita dejar televisores y computadoras encendidos sin necesidad.</div>
+  <div class="tip">🌡️ <strong>Modera el aire acondicionado:</strong> ajusta la temperatura a un nivel confortable y limpia los filtros regularmente.</div>
 </section>
-
 </main>
 
-<footer>
-  EnergySave © 2026 | Tecnología para un consumo responsable.
-</footer>
+<footer>EnergySave © 2026 | Tecnología para un consumo responsable.</footer>
 
 <script>
+const $ = id => document.getElementById(id);
+let ultimoCalculo = null;
+const STORAGE_KEY = "energysave_historial_v1";
+
+function moneda(valor) {
+  return valor.toLocaleString("es-MX", {style:"currency",currency:"MXN"});
+}
+function obtenerHistorial() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (error) { return []; }
+}
+function guardarHistorial(datos) {
+  const historial = obtenerHistorial();
+  historial.unshift({...datos, fecha:new Date().toLocaleString("es-MX")});
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(historial.slice(0,50)));
+  mostrarHistorial();
+}
 function calcular() {
-  const aparato = document.getElementById("aparato").value.trim();
-  const watts = Number(document.getElementById("watts").value);
-  const horas = Number(document.getElementById("horas").value);
-  const dias = Number(document.getElementById("dias").value);
-  const tarifa = Number(document.getElementById("tarifa").value);
-
-  const mensaje = document.getElementById("mensaje");
-
-  if (!aparato || watts <= 0 || horas <= 0 ||
-      horas > 24 || dias < 1 || dias > 31 || tarifa <= 0 ||
-      ![watts, horas, dias, tarifa].every(Number.isFinite)) {
-    mensaje.style.color = "#ffb4a2";
-    mensaje.textContent =
-      "Por favor, completa todos los campos con valores válidos.";
+  const aparato = $("aparato").value.trim();
+  const watts = Number($("watts").value);
+  const horas = Number($("horas").value);
+  const dias = Number($("dias").value);
+  const tarifa = Number($("tarifa").value);
+  const mensaje = $("mensaje");
+  if (!aparato || !Number.isFinite(watts) || watts <= 0 ||
+      !Number.isFinite(horas) || horas <= 0 || horas > 24 ||
+      !Number.isFinite(dias) || dias < 1 || dias > 31 ||
+      !Number.isFinite(tarifa) || tarifa <= 0) {
+    mensaje.style.color = "var(--red)";
+    mensaje.textContent = "Completa todos los campos con valores válidos. Las horas no pueden superar 24 y los días deben estar entre 1 y 31.";
+    ultimoCalculo = null;
+    $("saveBtn").disabled = true;
     return;
   }
-
-  const diario = (watts * horas) / 1000;
+  const diario = watts * horas / 1000;
   const mensual = diario * dias;
   const costo = mensual * tarifa;
-
-  document.getElementById("diario").textContent =
-    diario.toFixed(2) + " kWh";
-
-  document.getElementById("mensual").textContent =
-    mensual.toFixed(2) + " kWh";
-
-  document.getElementById("costo").textContent =
-    costo.toLocaleString("es-MX", {
-      style: "currency",
-      currency: "MXN"
-    });
-
-  mensaje.style.color = "#43e6a2";
-  mensaje.textContent =
-    "El aparato " + aparato +
-    " consume aproximadamente " + mensual.toFixed(2) +
-    " kWh al mes, con un costo estimado de " +
-    costo.toFixed(2) + " pesos.";
-
+  ultimoCalculo = {aparato, watts, horas, dias, tarifa, diario, mensual, costo};
+  $("diario").textContent = diario.toFixed(2) + " kWh";
+  $("mensual").textContent = mensual.toFixed(2) + " kWh";
+  $("costo").textContent = moneda(costo);
+  mensaje.style.color = "var(--green)";
+  mensaje.textContent = `${aparato} consume aproximadamente ${mensual.toFixed(2)} kWh al mes, con un costo estimado de ${moneda(costo)}.`;
+  $("saveBtn").disabled = false;
 }
+function mostrarHistorial() {
+  const historial = obtenerHistorial();
+  const contenedor = $("historyContent");
+  if (!historial.length) {
+    contenedor.className = "empty";
+    contenedor.textContent = "Todavía no hay cálculos guardados.";
+    mostrarComparacion();
+    return;
+  }
+  contenedor.className = "table-wrap";
+  const tabla = document.createElement("table");
+  tabla.innerHTML = "<thead><tr><th>Aparato</th><th>Potencia</th><th>Consumo mensual</th><th>Gasto estimado</th><th>Fecha</th></tr></thead>";
+  const tbody = document.createElement("tbody");
+  historial.forEach(item => {
+    const fila = document.createElement("tr");
+    [item.aparato, item.watts + " W", item.mensual.toFixed(2) + " kWh", moneda(item.costo), item.fecha].forEach(valor => {
+      const celda = document.createElement("td");
+      celda.textContent = valor;
+      fila.appendChild(celda);
+    });
+    tbody.appendChild(fila);
+  });
+  tabla.appendChild(tbody);
+  contenedor.replaceChildren(tabla);
+  mostrarComparacion();
+}
+function mostrarComparacion() {
+  const historial = obtenerHistorial();
+  const contenedor = $("comparisonContent");
+  if (historial.length < 2) {
+    contenedor.className = "empty";
+    contenedor.textContent = "Guarda al menos dos cálculos en el historial para compararlos.";
+    return;
+  }
+  const ordenados = [...historial].sort((a,b) => b.mensual - a.mensual);
+  const mayor = ordenados[0];
+  const menor = ordenados[ordenados.length-1];
+  contenedor.className = "";
+  contenedor.innerHTML = "";
+  const resumen = document.createElement("div");
+  resumen.className = "results";
+  [[ "Mayor consumo", mayor.aparato, mayor.mensual.toFixed(2) + " kWh/mes" ],
+   [ "Menor consumo", menor.aparato, menor.mensual.toFixed(2) + " kWh/mes" ]].forEach(datos => {
+    const bloque = document.createElement("div");
+    bloque.className = "result";
+    const p = document.createElement("p"); p.textContent = datos[0];
+    const nombre = document.createElement("strong"); nombre.textContent = datos[1];
+    const detalle = document.createElement("p"); detalle.style.marginTop = "8px"; detalle.textContent = datos[2];
+    bloque.append(p,nombre,detalle); resumen.appendChild(bloque);
+  });
+  contenedor.appendChild(resumen);
+  const nota = document.createElement("p");
+  nota.className = "message";
+  nota.textContent = "Comparación basada en los cálculos guardados. Para que sea justa, registra los aparatos con periodos y tarifas comparables.";
+  contenedor.appendChild(nota);
+}
+$("calculateBtn").addEventListener("click", calcular);
+$("saveBtn").addEventListener("click", () => {
+  if (!ultimoCalculo) return;
+  guardarHistorial(ultimoCalculo);
+  $("mensaje").textContent = "Cálculo guardado correctamente en el historial de este dispositivo.";
+});
+$("clearHistoryBtn").addEventListener("click", () => {
+  if (confirm("¿Seguro que deseas borrar todo el historial de este dispositivo?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    mostrarHistorial();
+  }
+});
+$("photoInput").addEventListener("change", event => {
+  const archivo = event.target.files[0];
+  if (!archivo) return;
+  if (!archivo.type.startsWith("image/")) {
+    $("photoMessage").textContent = "Selecciona un archivo de imagen válido.";
+    return;
+  }
+  const lector = new FileReader();
+  lector.onload = () => {
+    $("photoPreview").src = lector.result;
+    $("photoPreview").style.display = "block";
+    $("photoMessage").textContent = "Fotografía cargada. Selecciona el tipo de aparato y verifica su potencia real en la etiqueta.";
+  };
+  lector.readAsDataURL(archivo);
+});
+$("useSuggestionBtn").addEventListener("click", () => {
+  const seleccion = $("tipoAparato").value;
+  if (!seleccion) {
+    $("photoMessage").textContent = "Primero selecciona el tipo de aparato.";
+    return;
+  }
+  const [nombre,potencia] = seleccion.split("|");
+  $("aparato").value = nombre;
+  $("watts").value = potencia;
+  $("photoMessage").textContent = `Se colocó una referencia de ${potencia} W para ${nombre}. Comprueba la potencia exacta en la etiqueta del equipo.`;
+  $("calculadora").scrollIntoView({behavior:"smooth"});
+});
+let eventoInstalacion = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  eventoInstalacion = event;
+  $("installBtn").hidden = false;
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!eventoInstalacion) {
+    $("installHelp").textContent = "Si no aparece la opción de instalación, abre el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”, si está disponible.";
+    return;
+  }
+  eventoInstalacion.prompt();
+  await eventoInstalacion.userChoice;
+  eventoInstalacion = null;
+  $("installBtn").hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+mostrarHistorial();
 </script>
-
 </body>
 </html>

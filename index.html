@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c2c">
+<title>EnergySave</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071c2c;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #244052;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #43e6a2;
+}
+
+.logo span {
+  color: white;
+}
+
+nav a {
+  color: #c5d5df;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: #43e6a2;
+}
+
+.hero p {
+  color: #a9bdca;
+  line-height: 1.6;
+}
+
+.card {
+  background: #102b3e;
+  border: 1px solid #24485a;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  color: #43e6a2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #d7e5ed;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #426174;
+  background: #071c2c;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+button {
+  background: #43e6a2;
+  color: #071c2c;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #27c98a;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.result {
+  background: #071c2c;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #24485a;
+}
+
+.result p {
+  color: #a9bdca;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.result strong {
+  color: #43e6a2;
+  font-size: 25px;
+}
+
+#mensaje {
+  margin-top: 18px;
+  line-height: 1.6;
+  color: #43e6a2;
+}
+
+.tip {
+  padding: 15px;
+  background: #071c2c;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  color: #d5e5ed;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8ca5b5;
+  border-top: 1px solid #244052;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ Energy<span>Save</span></div>
+  <nav>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#consejos">Consejos</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Controla tu energía.<br>
+  <span>Ahorra inteligentemente.</span></h1>
+  <p>Conoce cuánto consumen tus aparatos eléctricos
+  y descubre cómo aprovechar mejor la electricidad.</p>
+</section>
+
+<section class="card" id="calculadora">
+  <h2>⚡ Calculadora de consumo eléctrico</h2>
+
+  <div class="grid">
+    <div>
+      <label for="aparato">Nombre del aparato</label>
+      <input id="aparato" type="text"
+      placeholder="Ej. Refrigerador">
+    </div>
+
+    <div>
+      <label for="watts">Potencia del aparato (watts)</label>
+      <input id="watts" type="number"
+      min="1" placeholder="Ej. 500">
+    </div>
+
+    <div>
+      <label for="horas">Horas de uso al día</label>
+      <input id="horas" type="number"
+      min="0.1" max="24" step="0.1"
+      placeholder="Ej. 8">
+    </div>
+
+    <div>
+      <label for="dias">Días de uso al mes</label>
+      <input id="dias" type="number"
+      min="1" max="31" placeholder="Ej. 30">
+    </div>
+
+    <div>
+      <label for="tarifa">Precio por kWh (pesos)</label>
+      <input id="tarifa" type="number"
+      min="0.01" step="0.01"
+      placeholder="Introduce tu tarifa">
+    </div>
+  </div>
+
+  <button onclick="calcular()">Calcular consumo</button>
+
+  <div class="results">
+    <div class="result">
+      <p>Consumo diario</p>
+      <strong id="diario">0 kWh</strong>
+    </div>
+
+    <div class="result">
+      <p>Consumo mensual</p>
+      <strong id="mensual">0 kWh</strong>
+    </div>
+
+    <div class="result">
+      <p>Gasto mensual estimado</p>
+      <strong id="costo">$0</strong>
+    </div>
+  </div>
+
+  <p id="mensaje" aria-live="polite">
+    Introduce los datos de un aparato para comenzar.
+  </p>
+</section>
+
+<section class="card" id="consejos">
+  <h2>💡 Consejos para ahorrar energía</h2>
+
+  <div class="tip">
+    💡 <strong>Utiliza focos LED:</strong>
+    consumen menos electricidad que los focos tradicionales.
+  </div>
+
+  <div class="tip">
+    🔌 <strong>Desconecta aparatos:</strong>
+    evita dejar conectados equipos que no estás utilizando.
+  </div>
+
+  <div class="tip">
+    ❄️ <strong>Cuida tu refrigerador:</strong>
+    evita abrirlo constantemente y revisa que cierre bien.
+  </div>
+
+  <div class="tip">
+    🌞 <strong>Aprovecha la luz natural:</strong>
+    abre las cortinas durante el día para reducir el uso de iluminación.
+  </div>
+
+  <div class="tip">
+    📺 <strong>Apaga los equipos:</strong>
+    evita dejar televisores y computadoras encendidos sin necesidad.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EnergySave © 2026 | Tecnología para un consumo responsable.
+</footer>
+
+<script>
+function calcular() {
+  const aparato = document.getElementById("aparato").value.trim();
+  const watts = Number(document.getElementById("watts").value);
+  const horas = Number(document.getElementById("horas").value);
+  const dias = Number(document.getElementById("dias").value);
+  const tarifa = Number(document.getElementById("tarifa").value);
+
+  const mensaje = document.getElementById("mensaje");
+
+  if (!aparato || watts <= 0 || horas <= 0 ||
+      horas > 24 || dias < 1 || dias > 31 || tarifa <= 0 ||
+      ![watts, horas, dias, tarifa].every(Number.isFinite)) {
+    mensaje.style.color = "#ffb4a2";
+    mensaje.textContent =
+      "Por favor, completa todos los campos con valores válidos.";
+    return;
+  }
+
+  const diario = (watts * horas) / 1000;
+  const mensual = diario * dias;
+  const costo = mensual * tarifa;
+
+  document.getElementById("diario").textContent =
+    diario.toFixed(2) + " kWh";
+
+  document.getElementById("mensual").textContent =
+    mensual.toFixed(2) + " kWh";
+
+  document.getElementById("costo").textContent =
+    costo.toLocaleString("es-MX", {
+      style: "currency",
+      currency: "MXN"
+    });
+
+  mensaje.style.color = "#43e6a2";
+  mensaje.textContent =
+    "El aparato " + aparato +
+    " consume aproximadamente " + mensual.toFixed(2) +
+    " kWh al mes, con un costo estimado de " +
+    costo.toFixed(2) + " pesos.";
+
+}
+</script>
+
+</body>
+</html>
